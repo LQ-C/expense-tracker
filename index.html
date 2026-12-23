@@ -3,21 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Expense Tracker</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <title>Resit | Spending journal</title>
+  <link rel="stylesheet" href="style.css?v=resit1">
+  <script src="script.js?v=resit1" defer></script>
 </head>
 <body>
   <main>
     <header>
-      <h1>Expense Tracker</h1>
-      <button id="newExpense" aria-haspopup="dialog"><span aria-hidden="true">+</span> Add Expense</button>
+      <h1><svg width="34" height="42" viewBox="0 0 34 42" aria-hidden="true"><path fill="#eb5939" d="M1 1l4 3 4-3 4 3 4-3 4 3 4-3 4 3 4-3v40l-4-3-4 3-4-3-4 3-4-3-4 3-4-3-4 3z"/><path d="M8 13h18M8 20h18M8 27h10" stroke="white" stroke-width="3"/></svg>Resit</h1>
+      <div class="period">
+        <div class="picker">
+          <button id="previous" aria-label="Previous month">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4 6 9l5 5"/></svg>
+          </button>
+          <div class="month-field">
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+              <rect x="2" y="4" width="16" height="14" rx="3"/>
+              <path d="M6 2v4m8-4v4M2 9h16"/>
+            </svg>
+            <span id="periodLabel" aria-live="polite"></span>
+            <input type="month" id="month" aria-label="Choose month" placeholder="YYYY-MM">
+          </div>
+          <button id="next" aria-label="Next month">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg>
+          </button>
+        </div>
+        <button id="allMonths">All months</button>
+      </div>
+
+      <button id="newExpense" aria-haspopup="dialog"><span aria-hidden="true">+</span> Add expense</button>
     </header>
 
     <dialog id="expenseDialog" aria-labelledby="dialogTitle">
       <form id="expenseForm" novalidate>
         <div class="dialog-heading">
-          <h2 id="dialogTitle">Add Expense</h2>
+          <h2 id="dialogTitle">Add expense</h2>
           <button type="button" id="closeDialog" aria-label="Close">×</button>
         </div>
         <label>Expense title
@@ -41,55 +61,20 @@
         </label>
         <div class="dialog-actions">
           <button id="cancel" type="button">Cancel</button>
-          <button id="saveButton" type="submit">Add Expense</button>
+          <button id="saveButton" type="submit">Add expense</button>
         </div>
       </form>
     </dialog>
 
-    <section class="summary">
-      <div class="period">
-        <div class="picker">
-          <button id="previous" aria-label="Previous month">
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4 6 9l5 5"/></svg>
-          </button>
-          <div class="month-field">
-            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
-              <rect x="2" y="4" width="16" height="14" rx="3"/>
-              <path d="M6 2v4m8-4v4M2 9h16"/>
-            </svg>
-            <span id="periodLabel" aria-live="polite"></span>
-            <input type="month" id="month" aria-label="Choose month" placeholder="YYYY-MM">
-          </div>
-          <button id="next" aria-label="Next month">
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg>
-          </button>
-        </div>
-        <button id="allMonths">All months</button>
-      </div>
-      <h2>Total spent</h2>
+    <div class="overview"><section class="summary">
+      <h2>Monthly spend</h2>
       <strong id="total" aria-live="polite">RM 0.00</strong>
-      <svg class="wallet" viewBox="0 0 260 180" aria-hidden="true">
-        <ellipse cx="136" cy="160" rx="97" ry="9" fill="#ecb89e"/>
-        <g transform="rotate(-9 130 100)">
-          <rect x="55" y="48" width="142" height="100" rx="18" fill="#712a20"/>
-          <rect x="72" y="36" width="111" height="73" rx="10" fill="#8db5a0" transform="rotate(-13 127 72)"/>
-          <rect x="66" y="55" width="128" height="66" rx="9" fill="#fff9dc"/>
-          <rect x="55" y="65" width="150" height="89" rx="17" fill="#c34e2c"/>
-          <path d="M69 76h121M69 143h121" stroke="#f89e73" stroke-width="2" stroke-dasharray="5 5"/>
-          <rect x="157" y="92" width="56" height="35" rx="16" fill="#712a20"/>
-          <circle cx="175" cy="109" r="6" fill="#ffda80"/>
-        </g>
-        <g fill="#ffdb82" stroke="#d99631" stroke-width="3">
-          <circle cx="181" cy="32" r="23"/><circle cx="57" cy="139" r="24"/>
-        </g>
-        <path d="M178 41l6-18M54 148l6-18" stroke="#cc8628" stroke-width="5" stroke-linecap="round"/>
-        <path fill="#a84324" d="M41 28q2 15 14 16-12 2-14 16-2-14-14-16 12-1 14-16M228 53q2 11 10 12-8 1-10 12-1-11-10-12 9-1 10-12"/>
-      </svg>
+      <div id="comparison"></div>
     </section>
 
-    <div class="charts">
+
     <section class="chart" aria-labelledby="chartTitle">
-      <h2 id="chartTitle">Monthly spending (RM) <span id="chartYear"></span></h2>
+      <h2 id="chartTitle">Spending by month · RM <span id="chartYear"></span></h2>
       <div id="legend"></div>
       <div class="plot">
         <div class="scale" aria-hidden="true">
@@ -99,18 +84,16 @@
       </div>
     </section>
 
-    <section class="chart breakdown" aria-labelledby="categoryTitle">
-      <h2 id="categoryTitle">By category <span id="piePeriod"></span></h2>
+    </div><div class="ledger"><section class="chart breakdown" aria-labelledby="categoryTitle">
+      <h2 id="categoryTitle">Category split <span id="piePeriod"></span></h2>
       <div id="pieContent">
-        <div id="pie" aria-hidden="true"></div>
+        <div id="pie" aria-hidden="true"><div id="top"></div></div>
         <ul id="shares"></ul>
       </div>
-      <p id="pieEmpty">No spending to show for this period.</p>
-    </section>
-    </div>
+      <p id="pieEmpty">No spending to show for this period.</p><div class="receipt-end"><b>Total</b><strong id="receiptTotal"></strong></div><div class="barcode"></div></section>
 
     <section class="list">
-      <h2>Expenses <span id="count" aria-live="polite">0</span></h2>
+      <h2>Transactions <span id="count" aria-live="polite">0</span></h2>
       <div class="scroll">
         <table>
           <thead>
@@ -132,7 +115,7 @@
         <span id="message">No expenses recorded yet.</span>
       </p>
     </section>
-  </main>
+  </div></main>
   <template id="actions">
     <button class="edit" title="Edit" aria-label="Edit">
       <svg viewBox="0 0 24 24" aria-hidden="true">

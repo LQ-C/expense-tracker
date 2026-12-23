@@ -102,6 +102,9 @@ function showPie(amounts, total, period) {
   const shares = document.getElementById("shares");
   shares.textContent = "";
   const slices = [];
+  const top = document.getElementById("top");
+  top.textContent = "";
+  let largest = 0;
   let end = 0;
 
   for (const category of categories) {
@@ -115,6 +118,10 @@ function showPie(amounts, total, period) {
     share.textContent = percent < 0.1 ? "<0.1%" : Number(percent.toFixed(1)) + "%";
     const money = document.createElement("small");
     money.textContent = formatMoney(amount);
+    if (amount > largest) {
+      largest = amount;
+      top.textContent = category + " " + share.textContent;
+    }
     item.append(share, money);
     shares.appendChild(item);
 
@@ -182,6 +189,29 @@ function showExpenses() {
     : "No expenses recorded yet.";
   showChart();
   showPie(amounts, total, period.textContent);
+  document.getElementById("receiptTotal").textContent = formatMoney(total);
+  showComparison(total, period.textContent);
+}
+
+// Compare recorded spending with the previous calendar month.
+function showComparison(total, period) {
+  const note = document.getElementById("comparison");
+  document.querySelector(".summary h2").textContent = month.value ? "Total spent in " + period : "Total spent";
+  note.textContent = rows.children.length === 1 ? "1 transaction" : rows.children.length + " transactions";
+  if (!month.value) return;
+
+  const prior = new Date(month.value + "-01T00:00");
+  prior.setMonth(prior.getMonth() - 1);
+  const key = monthKey(prior);
+  let before = 0;
+  for (const item of expenses) {
+    if (item.date.startsWith(key)) before += item.sen;
+  }
+  if (before > 0) {
+    const change = (total - before) / before * 100;
+    const arrow = change > 0 ? "↑ " : change < 0 ? "↓ " : "";
+    note.textContent = arrow + Math.abs(change).toFixed(1) + "% vs " + prior.toLocaleDateString("en-GB", { month: "long" });
+  }
 }
 
 function saveExpenses() {
