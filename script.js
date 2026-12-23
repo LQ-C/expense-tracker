@@ -94,6 +94,38 @@ function showChart() {
   }
 }
 
+// Build the pie from the visible expenses, using the bar chart's colours.
+function showPie(amounts, total, period) {
+  document.getElementById("piePeriod").textContent = period;
+  document.getElementById("pieContent").hidden = total === 0;
+  document.getElementById("pieEmpty").hidden = total > 0;
+  const shares = document.getElementById("shares");
+  shares.textContent = "";
+  const slices = [];
+  let end = 0;
+
+  for (const category of categories) {
+    const amount = amounts[category];
+    if (!amount) continue;
+    const percent = amount / total * 100;
+    const item = document.createElement("li");
+    item.className = category;
+    item.textContent = category;
+    const share = document.createElement("strong");
+    share.textContent = percent < 0.1 ? "<0.1%" : Number(percent.toFixed(1)) + "%";
+    const money = document.createElement("small");
+    money.textContent = formatMoney(amount);
+    item.append(share, money);
+    shares.appendChild(item);
+
+    const color = getComputedStyle(item).getPropertyValue("--bar");
+    slices.push(color + " " + end + "% " + (end + percent) + "%");
+    end += percent;
+  }
+  const pie = document.getElementById("pie");
+  pie.style.background = slices.length ? "conic-gradient(" + slices.join(", ") + ", transparent 100%)" : "";
+}
+
 // Rebuild the table and calculate the total in the same loop.
 function showExpenses() {
   // Dates use YYYY-MM-DD, so comparing them as text puts newer dates first.
@@ -103,6 +135,7 @@ function showExpenses() {
 
   rows.textContent = "";
   let total = 0;
+  const amounts = {};
 
   for (let i = 0; i < expenses.length; i++) {
     const expense = expenses[i];
@@ -111,6 +144,7 @@ function showExpenses() {
       continue;
     }
     total += expense.sen;
+    amounts[expense.category] = (amounts[expense.category] || 0) + expense.sen;
 
     const row = rows.insertRow();
     row.insertCell().textContent = expense.title;
@@ -147,6 +181,7 @@ function showExpenses() {
     ? "No expenses recorded for this month."
     : "No expenses recorded yet.";
   showChart();
+  showPie(amounts, total, period.textContent);
 }
 
 function saveExpenses() {

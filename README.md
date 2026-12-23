@@ -16,6 +16,8 @@ No installation or server is needed. Use the same file and browser profile to se
 
 Each bar shows one month's total in RM. Each colour represents an expense category. Hover over a bar to see the breakdown or select a month to view its expenses. The chart shows the selected year. In **All months** view the chart shows the current year, while the table and total include every year.
 
+The **By category** pie chart shows how much each category contributes to the displayed total. Select a month to see that month's breakdown, or choose **All months** to include every year.
+
 ## How it works
 
 The HTML defines the form, total and table. CSS controls the layout. JavaScript keeps an array named `expenses`. Each item is an object with a title, amount in sen, category and date. For example, RM 12.50 is stored as 1250 sen so the app can add whole numbers.
@@ -24,6 +26,7 @@ When the page opens, `JSON.parse` turns the saved text back into an array. If no
 
 | Function | What it does |
 | --- | --- |
+| `showPie(amounts, total, period)` | Divides each category amount by the displayed total to find its share. CSS draws the slices using the same colours as the bars. |
 | `showChart()` | Groups expenses by month and category. It uses the largest monthly total to scale all 12 bars, then stacks one coloured segment per category using CSS. |
 | `monthKey(date)` | Turns a local date into a year and month such as 2026-03. |
 | `changeMonth(step)` | Moves the displayed month backward or forward by one, including across years. |

@@ -69,24 +69,25 @@
       <h2>Total spent</h2>
       <strong id="total" aria-live="polite">RM 0.00</strong>
       <svg class="wallet" viewBox="0 0 260 180" aria-hidden="true">
-        <ellipse cx="136" cy="160" rx="97" ry="9" fill="#b7d9bc"/>
+        <ellipse cx="136" cy="160" rx="97" ry="9" fill="#ecb89e"/>
         <g transform="rotate(-9 130 100)">
-          <rect x="55" y="48" width="142" height="100" rx="18" fill="#144837"/>
-          <rect x="72" y="36" width="111" height="73" rx="10" fill="#82bb87" transform="rotate(-13 127 72)"/>
+          <rect x="55" y="48" width="142" height="100" rx="18" fill="#712a20"/>
+          <rect x="72" y="36" width="111" height="73" rx="10" fill="#8db5a0" transform="rotate(-13 127 72)"/>
           <rect x="66" y="55" width="128" height="66" rx="9" fill="#fff9dc"/>
-          <rect x="55" y="65" width="150" height="89" rx="17" fill="#27775b"/>
-          <path d="M69 76h121M69 143h121" stroke="#83bd98" stroke-width="2" stroke-dasharray="5 5"/>
-          <rect x="157" y="92" width="56" height="35" rx="16" fill="#144837"/>
+          <rect x="55" y="65" width="150" height="89" rx="17" fill="#c34e2c"/>
+          <path d="M69 76h121M69 143h121" stroke="#f89e73" stroke-width="2" stroke-dasharray="5 5"/>
+          <rect x="157" y="92" width="56" height="35" rx="16" fill="#712a20"/>
           <circle cx="175" cy="109" r="6" fill="#ffda80"/>
         </g>
         <g fill="#ffdb82" stroke="#d99631" stroke-width="3">
           <circle cx="181" cy="32" r="23"/><circle cx="57" cy="139" r="24"/>
         </g>
         <path d="M178 41l6-18M54 148l6-18" stroke="#cc8628" stroke-width="5" stroke-linecap="round"/>
-        <path fill="#448965" d="M41 28q2 15 14 16-12 2-14 16-2-14-14-16 12-1 14-16M228 53q2 11 10 12-8 1-10 12-1-11-10-12 9-1 10-12"/>
+        <path fill="#a84324" d="M41 28q2 15 14 16-12 2-14 16-2-14-14-16 12-1 14-16M228 53q2 11 10 12-8 1-10 12-1-11-10-12 9-1 10-12"/>
       </svg>
     </section>
 
+    <div class="charts">
     <section class="chart" aria-labelledby="chartTitle">
       <h2 id="chartTitle">Monthly spending (RM) <span id="chartYear"></span></h2>
       <div id="legend"></div>
@@ -97,6 +98,16 @@
         <div id="bars"></div>
       </div>
     </section>
+
+    <section class="chart breakdown" aria-labelledby="categoryTitle">
+      <h2 id="categoryTitle">By category <span id="piePeriod"></span></h2>
+      <div id="pieContent">
+        <div id="pie" aria-hidden="true"></div>
+        <ul id="shares"></ul>
+      </div>
+      <p id="pieEmpty">No spending to show for this period.</p>
+    </section>
+    </div>
 
     <section class="list">
       <h2>Expenses <span id="count" aria-live="polite">0</span></h2>
@@ -115,7 +126,7 @@
         </table>
       </div>
       <p id="empty">
-        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#438164" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#b14829" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
           <path d="M8 4h20v28l-5-3-5 3-5-3-5 3zM13 11h10m-10 6h10m-10 6h6"/>
         </svg>
         <span id="message">No expenses recorded yet.</span>
