@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resit | Spending journal</title>
-  <link rel="stylesheet" href="style.css?v=resit1">
-  <script src="script.js?v=resit1" defer></script>
+  <link rel="stylesheet" href="style.css?v=resit2">
+  <script src="script.js?v=resit2" defer></script>
 </head>
 <body>
   <main>
@@ -46,19 +46,44 @@
         <label>Amount (RM)
           <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
         </label>
-        <label>Category
-          <select id="category" required>
-            <option value="">Select category</option>
-            <option>Food</option>
-            <option>Transport</option>
-            <option>Shopping</option>
-            <option>Bills</option>
-            <option>Others</option>
-          </select>
-        </label>
-        <label>Date
-          <input id="date" type="date" required>
-        </label>
+        <fieldset>
+          <legend>Category</legend>
+          <div class="categories">
+            <label>
+              <input type="radio" name="category" value="Food" required>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6q3 5 6 0V3M7 3v18M19 21V3q-5 3-5 11h5"/></svg>
+              Food
+            </label>
+            <label>
+              <input type="radio" name="category" value="Transport">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 12h16M8 15h1m6 0h1M7 19v2m10-2v2M10 6h4"/></svg>
+              Transport
+            </label>
+            <label>
+              <input type="radio" name="category" value="Shopping">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3zM9 10V6a3 3 0 0 1 6 0v4"/></svg>
+              Shopping
+            </label>
+            <label>
+              <input type="radio" name="category" value="Bills">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-4-2-3 2-3-2-4 2zM9 8h6m-6 4h6m-6 4h3"/></svg>
+              Bills
+            </label>
+            <label>
+              <input type="radio" name="category" value="Others">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h.2m3.8 0h.2m3.8 0h.2" stroke-width="2.8"/></svg>
+              Others
+            </label>
+          </div>
+        </fieldset>
+        <div>
+          <label for="date">Date</label>
+          <div class="date-options">
+            <input id="date" type="date" required>
+            <button type="button" id="today">Today</button>
+            <button type="button" id="yesterday">Yesterday</button>
+          </div>
+        </div>
         <div class="dialog-actions">
           <button id="cancel" type="button">Cancel</button>
           <button id="saveButton" type="submit">Add expense</button>

@@ -3,8 +3,10 @@ const dialog = document.getElementById("expenseDialog");
 const dialogTitle = document.getElementById("dialogTitle");
 const titleInput = document.getElementById("title");
 const amountInput = document.getElementById("amount");
-const categoryInput = document.getElementById("category");
+const categoryInput = form.elements.namedItem("category");
 const dateInput = document.getElementById("date");
+const todayButton = document.getElementById("today");
+const yesterdayButton = document.getElementById("yesterday");
 const saveButton = document.getElementById("saveButton");
 const rows = document.getElementById("rows");
 const month = document.getElementById("month");
@@ -33,8 +35,7 @@ function formatMoney(sen) {
 
 // Use the same categories as the expense form.
 const categories = [];
-for (const option of categoryInput.options) {
-  if (!option.value) continue;
+for (const option of categoryInput) {
   categories.push(option.value);
   const label = document.createElement("span");
   label.className = option.value;
@@ -219,6 +220,18 @@ function saveExpenses() {
   showExpenses();
 }
 
+// Use local calendar dates, including when yesterday was in another month.
+function localDay(offset) {
+  const day = new Date();
+  day.setDate(day.getDate() + offset);
+  return monthKey(day) + "-" + String(day.getDate()).padStart(2, "0");
+}
+
+function updateDateButtons() {
+  todayButton.setAttribute("aria-pressed", dateInput.value === localDay(0));
+  yesterdayButton.setAttribute("aria-pressed", dateInput.value === localDay(-1));
+}
+
 // Copy a row into the form and remember which row to update.
 function editExpense(index) {
   const expense = expenses[index];
@@ -226,15 +239,18 @@ function editExpense(index) {
   amountInput.value = (expense.sen / 100).toFixed(2);
   categoryInput.value = expense.category;
   dateInput.value = expense.date;
+  updateDateButtons();
   editIndex = index;
   dialogTitle.textContent = "Edit Expense";
   saveButton.textContent = "Save Changes";
   dialog.showModal();
 }
 
-// Start each new expense with a blank form, even after cancelling an edit.
+// Avoid assigning today's date when browsing another month.
 function newExpense() {
   form.reset();
+  if (!month.value || month.value === monthKey(new Date())) dateInput.value = localDay(0);
+  updateDateButtons();
   editIndex = -1;
   dialogTitle.textContent = "Add Expense";
   saveButton.textContent = "Add Expense";
@@ -277,6 +293,15 @@ function submitExpense(event) {
   dialog.close();
 }
 
+todayButton.onclick = function () {
+  dateInput.value = localDay(0);
+  updateDateButtons();
+};
+yesterdayButton.onclick = function () {
+  dateInput.value = localDay(-1);
+  updateDateButtons();
+};
+dateInput.oninput = updateDateButtons;
 document.getElementById("newExpense").onclick = newExpense;
 document.getElementById("cancel").onclick = function () { dialog.close(); };
 document.getElementById("closeDialog").onclick = function () { dialog.close(); };

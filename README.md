@@ -5,6 +5,7 @@
 1. Open the expense-tracker folder.
 2. Double-click index.html to open it in a browser. Keep style.css and script.js in the same folder.
 3. Click **+ Add Expense**. Enter a title, an amount in RM, a category and a date in the popup. Click **Add Expense** to save. Use **Cancel**, **×** or Escape to close without saving.
+   Pick a category using its icon. Choose **Today**, **Yesterday** or a calendar date. The date defaults to today unless you're viewing another month.
 4. Click the **pencil** icon to change a record, then **Save Changes**. The **bin** icon immediately removes a record.
 5. The page opens on the current month. Use the arrows or month picker to see another month's total, expense count and records. Choose **All months** for the full history. In monthly view, saving an expense switches to its month.
 
@@ -28,6 +29,8 @@ When the page opens, `JSON.parse` turns the saved text back into an array. If no
 
 | Function | What it does |
 | --- | --- |
+| `localDay(offset)` | Formats today or yesterday using the computer's local calendar. |
+| `updateDateButtons()` | Highlights the shortcut that matches the selected date. |
 | `showComparison(total, period)` | Calculates the percentage change from the previous month. |
 | `showPie(amounts, total, period)` | Divides each category amount by the displayed total to find its share. CSS draws the slices using the same colours as the bars. |
 | `showChart()` | Groups expenses by month and category. It uses the largest monthly total to scale all 12 bars, then stacks one coloured segment per category using CSS. |

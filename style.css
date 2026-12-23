@@ -40,37 +40,38 @@ section {
 }
 
 dialog {
-  width: min(440px, 92%);
+  width: min(508px, 94%);
+  background: #fffef9;
   padding: 26px;
   border: none;
-  border-radius: 26px;
+  border-radius: 18px;
   color: inherit;
   box-shadow: 0 20px 60px #47211940;
 }
 
-dialog::backdrop { background: #321c2080; }
+dialog::backdrop { background: #0d292c85; }
 form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
-.dialog-heading h2 { margin: 0; font-size: 23px; }
+.dialog-heading h2 { margin: 0; font: bold 27px Georgia, serif; }
 #closeDialog { width: 34px; height: 34px; padding: 0; font-size: 22px; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
-#cancel, #closeDialog { background: #f8ebe1; color: #773925; }
-#cancel:hover, #closeDialog:hover { background: #f3d8c6; }
-input:focus, select:focus { outline: 2px solid #b44226; outline-offset: 1px; }
+#cancel, #closeDialog { background: #f0efe7; color: #203f43; border-radius: 10px; }
+#cancel:hover, #closeDialog:hover { background: #e5e5d9; }
+input:focus { outline: 2px solid #246763; outline-offset: 1px; }
 
 label { font-size: 14px; font-weight: 600; min-width: 0; }
 
-input, select, button {
+input, button {
   height: 44px;
   border-radius: 13px;
   font: 15px "Segoe UI", sans-serif;
 }
 
-input, select {
+input {
   display: block;
   width: 100%;
   margin-top: 8px;
   padding: 0 10px;
-  border: 1px solid #d9c6bb;
+  border: 1px solid #c9cfc8;
   background: white;
   color: inherit;
 }
@@ -86,6 +87,65 @@ button {
 }
 
 button:hover { background: #842d1b; }
+
+/* Native radio buttons keep the category choices keyboard accessible. */
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; font-size: 14px; font-weight: 600; }
+.categories, .date-options { display: grid; gap: 8px; margin-top: 8px; }
+.categories { grid-template-columns: repeat(5, 1fr); }
+.categories label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  font-size: 13px;
+  background: white;
+  border: 1px solid #d5d9d0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.categories input { position: absolute; inset: 0; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.categories svg {
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border-radius: 50%;
+  background: #ffd5c4;
+  fill: none;
+  stroke: #16383a;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[value="Transport"] + svg { background: #b9e9df; }
+[value="Shopping"] + svg { background: #ffe5aa; }
+[value="Bills"] + svg { background: #dfd9fb; }
+[value="Others"] + svg { background: #d1e6f9; }
+.categories label:hover, .date-options button:hover { background: #edf4ef; }
+.categories label:has(:focus-visible) { outline: 2px solid #c34023; outline-offset: 2px; }
+.categories label:has(:checked), .date-options button[aria-pressed="true"] {
+  background: #13393b;
+  border-color: #13393b;
+  color: white;
+}
+.date-options { grid-template-columns: minmax(0, 1fr) auto auto; }
+#date { margin: 0; min-width: 0; cursor: pointer; }
+#date::-webkit-calendar-picker-indicator { cursor: pointer; }
+.date-options button {
+  padding: 0 14px;
+  border: 1px solid #c9cfc8;
+  background: white;
+  color: #203f43;
+  font-size: 14px;
+}
+@media (max-width: 480px) {
+  .categories { grid-template-columns: repeat(3, 1fr); }
+  .categories label { padding: 6px 0; gap: 3px; }
+  .date-options { grid-template-columns: 1fr 1fr; }
+  #date { grid-column: 1 / -1; }
+  form { gap: 13px; }
+}
 
 .summary {
   position: relative;
