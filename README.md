@@ -1,49 +1,45 @@
 # Resit — Expense Tracker
 
-## Run the app
+Resit is a personal expense tracker for recording daily purchases in Malaysian ringgit (RM) and comparing spending across months.
 
-1. Open the expense-tracker folder.
-2. Double-click index.html to open it in a browser. Keep style.css and script.js in the same folder.
-3. Click **+ Add Expense**. Enter a title, an amount in RM, a category and a date in the popup. Click **Add Expense** to save. Use **Cancel**, **×** or Escape to close without saving.
-   Pick a category using its icon. Choose **Today**, **Yesterday** or a calendar date. The date defaults to today unless you're viewing another month.
-4. Click the **pencil** icon to change a record, then **Save Changes**. The **bin** icon immediately removes a record.
-5. The page opens on the current month. Use the arrows or month picker to see another month's total, expense count and records. Choose **All months** for the full history. In monthly view, saving an expense switches to its month.
+[Try the live demo](https://lq-c.github.io/expense-tracker/)
 
-Expenses appear newest first by expense date in both views. Changing a date automatically moves the expense to its new position.
+## Features
 
-No installation or server is needed. Use the same file and browser profile to see saved expenses. Browsers can handle localStorage differently for local files. Clearing browser data can erase the records.
+- Add, edit and delete expenses with a title, amount, category and date.
+- Select a month to see its total and compare it with the previous month.
+- Click a bar in the yearly chart to view that month's transactions.
+- See each category's share of spending in a doughnut chart.
 
-## Monthly spending chart
+## How to run
 
-Resit compares the selected month's spending with the previous calendar month. If that month has no spending, it shows the transaction count instead. The receipt highlights the largest category.
+Download and extract the repository ZIP, or clone it with Git. Open the `expense-tracker` folder and choose either option below.
 
-Each bar shows one month's total in RM. Each colour represents an expense category. Hover over a bar to see the breakdown or select a month to view its expenses. The chart shows the selected year. In **All months** view the chart shows the current year, while the table and total include every year.
+### Option 1 — Open in a browser
 
-The **Category split** doughnut chart shows how much each category contributes to the displayed total. Select a month to see that month's breakdown, or choose **All months** to include every year.
+Double-click `index.html`. Keep `style.css` and `script.js` in the same folder. No installation is needed.
+
+### Option 2 — Run with Docker
+
+1. Start Docker Desktop.
+2. Open a terminal in the folder containing `compose.yaml` and run the following command.
+
+   ```bash
+   docker compose up --build -d
+   ```
+
+3. Once the container starts, open [http://localhost:8081](http://localhost:8081).
+
+Docker Compose builds the image and starts Nginx in the background. Port 8081 on your computer connects to port 80 inside the container.
+
+To stop the app, run `docker compose down` in the same folder.
+
+## Try it out
+
+Click **Add expense** and enter Lunch for RM 12.50 under Food. Add a bus fare of RM 3.00 under Transport for the same date. If you started with an empty month, the total should be **RM 15.50**. Refresh the page and select that month again to check that both entries were saved.
 
 ## How it works
 
-The HTML defines the form, total and table. CSS controls the layout. JavaScript keeps an array named `expenses`. Each item is an object with a title, amount in sen, category and date. For example, RM 12.50 is stored as 1250 sen so the app can add whole numbers.
+HTML defines the form and transaction table. CSS styles the page and charts. Vanilla JavaScript validates entries, calculates totals and updates the display.
 
-When the page opens, `JSON.parse` turns the saved text back into an array. If nothing has been saved, the app starts with an empty array.
-
-| Function | What it does |
-| --- | --- |
-| `localDay(offset)` | Formats today or yesterday using the computer's local calendar. |
-| `updateDateButtons()` | Highlights the shortcut that matches the selected date. |
-| `showComparison(total, period)` | Calculates the percentage change from the previous month. |
-| `showPie(amounts, total, period)` | Divides each category amount by the displayed total to find its share. CSS draws the slices using the same colours as the bars. |
-| `showChart()` | Groups expenses by month and category. It uses the largest monthly total to scale all 12 bars, then stacks one coloured segment per category using CSS. |
-| `monthKey(date)` | Turns a local date into a year and month such as 2026-03. |
-| `changeMonth(step)` | Moves the displayed month backward or forward by one, including across years. |
-| `submitExpense(event)` | Stops the page from reloading, checks the inputs and shows an alert for invalid entries. If `editIndex` is -1, it adds an expense. Otherwise it replaces the item at that position. |
-| `editExpense(index)` | Fills in the form from the selected row and remembers its position in the array. |
-| `newExpense()` | Clears the fields, sets the edit position to -1 and opens the popup for a new record. |
-| `deleteExpense(index)` | Removes one item with `splice` and saves the remaining expenses. |
-| `saveExpenses()` | Converts the array to text with `JSON.stringify`, saves it in localStorage and refreshes the display. |
-| `showExpenses()` | Skips dates outside the selected month, adds up the visible expenses and counts the rows. Edit and Delete use the original array positions. |
-| `formatMoney(sen)` | Divides sen by 100 and displays RM with two decimal places. |
-
-## Quick check
-
-Add Lunch for RM 12.50 and Bus for RM 3.00. The total should be RM 15.50. Refresh the page, change Lunch to RM 10.00 and check for RM 13.00. Delete both rows to return to RM 0.00.
+Resit saves expenses in the browser's `localStorage`. The live demo, local file and Docker site each have separate records. Use the same browser profile and address to return to your entries.
